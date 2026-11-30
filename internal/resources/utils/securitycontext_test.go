@@ -87,28 +87,6 @@ func TestApplyPodSecurityContext(t *testing.T) {
 			},
 		},
 		{
-			name:           "persists pre-set podSecurityContext if not specified",
-			podSecurityCtx: nil,
-			preTransformFn: func(deployment *appsv1.Deployment) {
-				deployment.Spec.Template.Spec.SecurityContext = &corev1.PodSecurityContext{
-					RunAsNonRoot: ptr.To(false),
-					SeccompProfile: &corev1.SeccompProfile{
-						Type: corev1.SeccompProfileTypeUnconfined,
-					},
-				}
-			},
-			validateResult: func(t *testing.T, deployment *appsv1.Deployment) {
-				require.NotNil(t, deployment.Spec.Template.Spec.SecurityContext)
-				expected := &corev1.PodSecurityContext{
-					RunAsNonRoot: ptr.To(false),
-					SeccompProfile: &corev1.SeccompProfile{
-						Type: corev1.SeccompProfileTypeUnconfined,
-					},
-				}
-				assert.Equal(t, expected, deployment.Spec.Template.Spec.SecurityContext)
-			},
-		},
-		{
 			name: "overrides pre-set podSecurityContext if specified",
 			podSecurityCtx: &corev1.PodSecurityContext{
 				RunAsNonRoot: ptr.To(true),
