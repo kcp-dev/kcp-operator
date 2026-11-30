@@ -159,7 +159,7 @@ func DeploymentReconciler(server *deployv1alpha1.CompiledCacheServer) reconcilin
 					},
 				},
 			}}
-			applySecurityContext(dep, server)
+			dep = applySecurityContext(dep, server)
 			dep.Spec.Template.Spec.Volumes = volumes
 			dep.Spec.Template.Spec.ImagePullSecrets = imagePullSecrets
 

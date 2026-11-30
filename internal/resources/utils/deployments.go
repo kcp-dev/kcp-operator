@@ -137,12 +137,16 @@ func ApplyPodSecurityContext(deployment *appsv1.Deployment, podSecurityContext *
 // ApplyContainerSecurityContext applies the specified securityContext to all the containers in the pod.
 // If not specified, persists with the deployment default already set
 func ApplyContainerSecurityContext(deployment *appsv1.Deployment, securityContext *corev1.SecurityContext) *appsv1.Deployment {
-	if securityContext == nil || len(deployment.Spec.Template.Spec.Containers) < 1 {
+	if securityContext == nil {
 		return deployment
 	}
 
 	for i := range len(deployment.Spec.Template.Spec.Containers) {
 		deployment.Spec.Template.Spec.Containers[i].SecurityContext = securityContext.DeepCopy()
+	}
+
+	for i := range len(deployment.Spec.Template.Spec.InitContainers) {
+		deployment.Spec.Template.Spec.InitContainers[i].SecurityContext = securityContext.DeepCopy()
 	}
 	return deployment
 }
