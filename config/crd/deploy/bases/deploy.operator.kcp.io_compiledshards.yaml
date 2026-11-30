@@ -8048,9 +8048,12 @@ spec:
                                 type: object
                             type: object
                           securityContext:
-                            description: 'Optional: SecurityContext allows configuring
-                              securityContext for RootShardProxy containers. It overrides
-                              PodSecurityContext'
+                            description: |-
+                              Optional: SecurityContext allows configuring securityContext for RootShardProxy containers.
+                              It overrides PodSecurityContext. When set, it completely replaces the default
+                              securityContext of every container; it is not merged with it, so any field left
+                              unset here (e.g. capabilities, readOnlyRootFilesystem, seccompProfile) is not
+                              inherited from the defaults.
                             properties:
                               allowPrivilegeEscalation:
                                 description: |-
@@ -8340,8 +8343,12 @@ spec:
                             type: object
                         type: object
                       securityContext:
-                        description: 'Optional: SecurityContext allows configuring
-                          securityContext for shard containers. It overrides PodSecurityContext'
+                        description: |-
+                          Optional: SecurityContext allows configuring securityContext for shard containers.
+                          It overrides PodSecurityContext. When set, it completely replaces the default
+                          securityContext of every container; it is not merged with it, so any field left
+                          unset here (e.g. capabilities, readOnlyRootFilesystem, seccompProfile) is not
+                          inherited from the defaults.
                         properties:
                           allowPrivilegeEscalation:
                             description: |-
@@ -12720,8 +12727,12 @@ spec:
                         x-kubernetes-map-type: atomic
                     type: object
                   securityContext:
-                    description: 'Optional: SecurityContext allows configuring securityContext
-                      for shard containers. It overrides PodSecurityContext'
+                    description: |-
+                      Optional: SecurityContext allows configuring securityContext for shard containers.
+                      It overrides PodSecurityContext. When set, it completely replaces the default
+                      securityContext of every container; it is not merged with it, so any field left
+                      unset here (e.g. capabilities, readOnlyRootFilesystem, seccompProfile) is not
+                      inherited from the defaults.
                     properties:
                       allowPrivilegeEscalation:
                         description: |-
@@ -18914,9 +18925,12 @@ spec:
                             type: object
                         type: object
                       securityContext:
-                        description: 'Optional: SecurityContext allows configuring
-                          securityContext for virtualworkspace containers. It overrides
-                          PodSecurityContext'
+                        description: |-
+                          Optional: SecurityContext allows configuring securityContext for virtualworkspace containers.
+                          It overrides PodSecurityContext. When set, it completely replaces the default
+                          securityContext of every container; it is not merged with it, so any field left
+                          unset here (e.g. capabilities, readOnlyRootFilesystem, seccompProfile) is not
+                          inherited from the defaults.
                         properties:
                           allowPrivilegeEscalation:
                             description: |-

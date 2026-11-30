@@ -3762,8 +3762,12 @@ spec:
                 format: int32
                 type: integer
               securityContext:
-                description: 'Optional: SecurityContext allows configuring securityContext
-                  for cacheserver containers. It overrides PodSecurityContext'
+                description: |-
+                  Optional: SecurityContext allows configuring securityContext for cacheserver containers.
+                  It overrides PodSecurityContext. When set, it completely replaces the default
+                  securityContext of every container; it is not merged with it, so any field left
+                  unset here (e.g. capabilities, readOnlyRootFilesystem, seccompProfile) is not
+                  inherited from the defaults.
                 properties:
                   allowPrivilegeEscalation:
                     description: |-
