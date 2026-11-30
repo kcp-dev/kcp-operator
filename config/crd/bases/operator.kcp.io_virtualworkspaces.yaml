@@ -5892,7 +5892,7 @@ spec:
                 type: object
               securityContext:
                 description: 'Optional: SecurityContext allows configuring securityContext
-                  for the primary virtualworkspace container. It overrides PodSecurityContext'
+                  for virtualworkspace containers. It overrides PodSecurityContext'
                 properties:
                   allowPrivilegeEscalation:
                     description: |-

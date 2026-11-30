@@ -8049,7 +8049,7 @@ spec:
                             type: object
                           securityContext:
                             description: 'Optional: SecurityContext allows configuring
-                              securityContext for the primary container. It overrides
+                              securityContext for RootShardProxy containers. It overrides
                               PodSecurityContext'
                             properties:
                               allowPrivilegeEscalation:
@@ -8341,8 +8341,7 @@ spec:
                         type: object
                       securityContext:
                         description: 'Optional: SecurityContext allows configuring
-                          securityContext for the primary shard container. It overrides
-                          PodSecurityContext'
+                          securityContext for shard containers. It overrides PodSecurityContext'
                         properties:
                           allowPrivilegeEscalation:
                             description: |-
@@ -12722,7 +12721,7 @@ spec:
                     type: object
                   securityContext:
                     description: 'Optional: SecurityContext allows configuring securityContext
-                      for the primary shard container. It overrides PodSecurityContext'
+                      for shard containers. It overrides PodSecurityContext'
                     properties:
                       allowPrivilegeEscalation:
                         description: |-
@@ -18916,8 +18915,8 @@ spec:
                         type: object
                       securityContext:
                         description: 'Optional: SecurityContext allows configuring
-                          securityContext for the primary virtualworkspace container.
-                          It overrides PodSecurityContext'
+                          securityContext for virtualworkspace containers. It overrides
+                          PodSecurityContext'
                         properties:
                           allowPrivilegeEscalation:
                             description: |-

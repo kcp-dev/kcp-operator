@@ -3998,8 +3998,8 @@ spec:
                     x-kubernetes-map-type: atomic
                 type: object
               securityContext:
-                description: 'Optional: PodSecurityContext allows configuring securityContext
-                  for the primary frontproxy container. It overrides PodSecurityContext'
+                description: 'Optional: SecurityContext allows configuring securityContext
+                  for frontproxy containers. It overrides PodSecurityContext'
                 properties:
                   allowPrivilegeEscalation:
                     description: |-

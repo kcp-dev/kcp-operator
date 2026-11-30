@@ -3809,9 +3809,8 @@ spec:
                     format: int32
                     type: integer
                   securityContext:
-                    description: 'Optional: PodSecurityContext allows configuring
-                      securityContext for the primary cacheserver container. It overrides
-                      PodSecurityContext'
+                    description: 'Optional: SecurityContext allows configuring securityContext
+                      for cacheserver containers. It overrides PodSecurityContext'
                     properties:
                       allowPrivilegeEscalation:
                         description: |-

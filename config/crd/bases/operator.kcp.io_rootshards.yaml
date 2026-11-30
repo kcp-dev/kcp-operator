@@ -7889,7 +7889,7 @@ spec:
                     type: object
                   securityContext:
                     description: 'Optional: SecurityContext allows configuring securityContext
-                      for the primary container. It overrides PodSecurityContext'
+                      for RootShardProxy containers. It overrides PodSecurityContext'
                     properties:
                       allowPrivilegeEscalation:
                         description: |-
@@ -8180,7 +8180,7 @@ spec:
                 type: object
               securityContext:
                 description: 'Optional: SecurityContext allows configuring securityContext
-                  for the primary shard container. It overrides PodSecurityContext'
+                  for shard containers. It overrides PodSecurityContext'
                 properties:
                   allowPrivilegeEscalation:
                     description: |-
