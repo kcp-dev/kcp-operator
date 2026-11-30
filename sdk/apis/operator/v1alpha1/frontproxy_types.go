@@ -99,7 +99,7 @@ type FrontProxySpec struct {
 	// Optional: PodSecurityContext allows configuring securityContext for the overall frontproxy pod
 	PodSecurityContext *corev1.PodSecurityContext `json:"podSecurityContext,omitempty"`
 
-	// Optional: PodSecurityContext allows configuring securityContext for the primary frontproxy container. It overrides PodSecurityContext
+	// Optional: SecurityContext allows configuring securityContext for frontproxy containers. It overrides PodSecurityContext
 	SecurityContext *corev1.SecurityContext `json:"securityContext,omitempty"`
 }
 

@@ -160,7 +160,7 @@ type VirtualWorkspaceSpec struct {
 	// Optional: PodSecurityContext allows configuring securityContext for the overall virtualworkspace pod
 	PodSecurityContext *corev1.PodSecurityContext `json:"podSecurityContext,omitempty"`
 
-	// Optional: SecurityContext allows configuring securityContext for the primary virtualworkspace container. It overrides PodSecurityContext
+	// Optional: SecurityContext allows configuring securityContext for virtualworkspace containers. It overrides PodSecurityContext
 	SecurityContext *corev1.SecurityContext `json:"securityContext,omitempty"`
 }
 

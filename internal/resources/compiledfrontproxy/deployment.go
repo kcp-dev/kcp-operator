@@ -233,11 +233,11 @@ func (r *reconciler) deploymentReconciler() reconciling.NamedDeploymentReconcile
 				dep.Spec.Replicas = ptr.To[int32](2)
 			}
 
-			dep = utils.ApplyContainerSecurityContext(dep, securityContext)
-
 			dep.Spec.Template.Spec.Containers = []corev1.Container{
 				utils.ApplyResources(container, depResources),
 			}
+
+			dep = utils.ApplyContainerSecurityContext(dep, securityContext)
 
 			dep.Spec.Template.Spec.ImagePullSecrets = imagePullSecrets
 

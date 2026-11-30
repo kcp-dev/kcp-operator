@@ -85,7 +85,7 @@ type RootShardProxySpec struct {
 	// Optional: PodSecurityContext allows configuring securityContext for the overall pod
 	PodSecurityContext *corev1.PodSecurityContext `json:"podSecurityContext,omitempty"`
 
-	// Optional: SecurityContext allows configuring securityContext for the primary container. It overrides PodSecurityContext
+	// Optional: SecurityContext allows configuring securityContext for RootShardProxy containers. It overrides PodSecurityContext
 	SecurityContext *corev1.SecurityContext `json:"securityContext,omitempty"`
 }
 
