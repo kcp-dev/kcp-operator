@@ -127,3 +127,26 @@ func ApplyAuthConfiguration(deployment *appsv1.Deployment, config *operatorv1alp
 
 	return deployment
 }
+
+// ApplyPodSecurityContext applies the specified podSecurityContext to the overall pod in the deployment
+func ApplyPodSecurityContext(deployment *appsv1.Deployment, podSecurityContext *corev1.PodSecurityContext) *appsv1.Deployment {
+	deployment.Spec.Template.Spec.SecurityContext = podSecurityContext.DeepCopy()
+	return deployment
+}
+
+// ApplyContainerSecurityContext applies the specified securityContext to all the containers in the pod.
+// If not specified, persists with the deployment default already set
+func ApplyContainerSecurityContext(deployment *appsv1.Deployment, securityContext *corev1.SecurityContext) *appsv1.Deployment {
+	if securityContext == nil {
+		return deployment
+	}
+
+	for i := range len(deployment.Spec.Template.Spec.Containers) {
+		deployment.Spec.Template.Spec.Containers[i].SecurityContext = securityContext.DeepCopy()
+	}
+
+	for i := range len(deployment.Spec.Template.Spec.InitContainers) {
+		deployment.Spec.Template.Spec.InitContainers[i].SecurityContext = securityContext.DeepCopy()
+	}
+	return deployment
+}

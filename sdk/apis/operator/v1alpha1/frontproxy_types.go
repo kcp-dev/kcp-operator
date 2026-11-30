@@ -95,6 +95,16 @@ type FrontProxySpec struct {
 
 	// Optional: Logging configures the logging settings for the front-proxy.
 	Logging *LoggingSpec `json:"logging,omitempty"`
+
+	// Optional: PodSecurityContext allows configuring securityContext for the overall frontproxy pod
+	PodSecurityContext *corev1.PodSecurityContext `json:"podSecurityContext,omitempty"`
+
+	// Optional: SecurityContext allows configuring securityContext for frontproxy containers.
+	// It overrides PodSecurityContext. When set, it completely replaces the default
+	// securityContext of every container; it is not merged with it, so any field left
+	// unset here (e.g. capabilities, readOnlyRootFilesystem, seccompProfile) is not
+	// inherited from the defaults.
+	SecurityContext *corev1.SecurityContext `json:"securityContext,omitempty"`
 }
 
 type AuthSpec struct {

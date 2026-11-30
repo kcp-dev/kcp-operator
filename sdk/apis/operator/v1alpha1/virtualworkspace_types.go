@@ -156,6 +156,16 @@ type VirtualWorkspaceSpec struct {
 	//
 	// +optional
 	ClusterDomain string `json:"clusterDomain,omitempty"`
+
+	// Optional: PodSecurityContext allows configuring securityContext for the overall virtualworkspace pod
+	PodSecurityContext *corev1.PodSecurityContext `json:"podSecurityContext,omitempty"`
+
+	// Optional: SecurityContext allows configuring securityContext for virtualworkspace containers.
+	// It overrides PodSecurityContext. When set, it completely replaces the default
+	// securityContext of every container; it is not merged with it, so any field left
+	// unset here (e.g. capabilities, readOnlyRootFilesystem, seccompProfile) is not
+	// inherited from the defaults.
+	SecurityContext *corev1.SecurityContext `json:"securityContext,omitempty"`
 }
 
 // VirtualWorkspaceInitContainer describes a container that runs to completion before the virtual

@@ -76,6 +76,16 @@ type CacheServerSpec struct {
 	// +listType=map
 	// +listMapKey=name
 	ExtraVolumeMounts []corev1.VolumeMount `json:"extraVolumeMounts,omitempty"`
+
+	// Optional: PodSecurityContext allows configuring securityContext for the overall cacheserver pod
+	PodSecurityContext *corev1.PodSecurityContext `json:"podSecurityContext,omitempty"`
+
+	// Optional: SecurityContext allows configuring securityContext for cacheserver containers.
+	// It overrides PodSecurityContext. When set, it completely replaces the default
+	// securityContext of every container; it is not merged with it, so any field left
+	// unset here (e.g. capabilities, readOnlyRootFilesystem, seccompProfile) is not
+	// inherited from the defaults.
+	SecurityContext *corev1.SecurityContext `json:"securityContext,omitempty"`
 }
 
 // CacheServerStatus defines the observed state of CacheServer

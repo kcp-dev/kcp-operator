@@ -81,6 +81,16 @@ type RootShardProxySpec struct {
 
 	// Optional: Logging configures the logging settings for the root shard.
 	Logging *LoggingSpec `json:"logging,omitempty"`
+
+	// Optional: PodSecurityContext allows configuring securityContext for the overall pod
+	PodSecurityContext *corev1.PodSecurityContext `json:"podSecurityContext,omitempty"`
+
+	// Optional: SecurityContext allows configuring securityContext for RootShardProxy containers.
+	// It overrides PodSecurityContext. When set, it completely replaces the default
+	// securityContext of every container; it is not merged with it, so any field left
+	// unset here (e.g. capabilities, readOnlyRootFilesystem, seccompProfile) is not
+	// inherited from the defaults.
+	SecurityContext *corev1.SecurityContext `json:"securityContext,omitempty"`
 }
 
 type ExternalConfig struct {
