@@ -49,10 +49,10 @@ KUSTOMIZE_VERSION ?= v5.4.3
 PROTOKOL_VERSION ?= 0.7.2
 
 # codegen tooling
-APPLYCONFIGURATION_GEN_VERSION ?= v0.32.0
-CLIENT_GEN_VERSION ?= v0.32.0
+APPLYCONFIGURATION_GEN_VERSION ?= v0.37.0
+CLIENT_GEN_VERSION ?= v0.37.0
 CONTROLLER_GEN_VERSION ?= v0.16.1
-KCP_CODEGEN_VERSION ?= v2.3.1
+KCP_CODEGEN_VERSION ?= v3.34.0
 RECONCILER_GEN_VERSION ?= v0.5.0
 
 export UGET_DIRECTORY ?= _tools
@@ -253,9 +253,20 @@ export GO_EXTRA_DEPS=golang.org/x/tools@v0.39.0
 install-controller-gen: ## Download controller-gen locally if necessary.
 	@GO_MODULE=true hack/uget.sh sigs.k8s.io/controller-tools/cmd/controller-gen controller-gen $(CONTROLLER_GEN_VERSION)
 
+.PHONY: install-cluster-client-gen
+install-cluster-client-gen: ## Download kcp cluster-client-gen locally if necessary.
+	@GO_MODULE=true hack/uget.sh github.com/kcp-dev/code-generator/v3/cmd/cluster-client-gen cluster-client-gen $(KCP_CODEGEN_VERSION)
+
+.PHONY: install-cluster-informer-gen
+install-cluster-informer-gen: ## Download kcp cluster-informer-gen locally if necessary.
+	@GO_MODULE=true hack/uget.sh github.com/kcp-dev/code-generator/v3/cmd/cluster-informer-gen cluster-informer-gen $(KCP_CODEGEN_VERSION)
+
+.PHONY: install-cluster-lister-gen
+install-cluster-lister-gen: ## Download kcp cluster-lister-gen locally if necessary.
+	@GO_MODULE=true hack/uget.sh github.com/kcp-dev/code-generator/v3/cmd/cluster-lister-gen cluster-lister-gen $(KCP_CODEGEN_VERSION)
+
 .PHONY: install-kcp-codegen
-install-kcp-codegen: ## Download kcp code-generator locally if necessary.
-	@GO_MODULE=true hack/uget.sh github.com/kcp-dev/code-generator/v2 kcp-code-generator $(KCP_CODEGEN_VERSION) code-generator
+install-kcp-codegen: install-cluster-client-gen install-cluster-informer-gen install-cluster-lister-gen ## Download all kcp code-generators locally if necessary.
 
 .PHONY: install-goimports
 install-goimports: ## Download openshift goimports locally if necessary.
